@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #05020c;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Fondo de estrellas */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle, transparent 20%, #05020c 20%),
+                        radial-gradient(circle, transparent 20%, #05020c 20%);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* Reproductor de música oculto */
+        .music-container {
+            position: fixed;
+            top: 20px;
+            z-index: 10;
+        }
+
+        .music-btn {
+            background: #4a148c;
+            color: #fff;
+            border: 2px solid #ba68c8;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 10px #ba68c8;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            box-shadow: 0 0 20px #e040fb;
+            background: #6a1b9a;
+        }
+
+        /* Contenedor principal */
+        .content {
+            max-width: 600px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Estilo del Poema */
+        .poem-box {
+            background: rgba(13, 5, 25, 0.7);
+            border: 2px solid #7b1fa2;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(123, 31, 162, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .poem-text {
+            color: #e040fb;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-shadow: 0 0 8px rgba(224, 64, 251, 0.6), 0 0 15px rgba(224, 64, 251, 0.3);
+            white-space: pre-line;
+            margin-bottom: 20px;
+        }
+
+        .dedication {
+            color: #ba68c8;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(186, 104, 200, 0.8);
+            letter-spacing: 2px;
+        }
+
+        /* Rosa Digital con Neón */
+        .rose-container {
+            position: relative;
+            width: 150px;
+            height: 250px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .rose-petal-center {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            width: 50px;
+            height: 50px;
+            background: #4a148c;
+            border: 2px solid #d500f9;
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 0 15px #d500f9;
+            z-index: 5;
+        }
+
+        .rose-petal-left {
+            position: absolute;
+            top: 35px;
+            left: 35px;
+            width: 60px;
+            height: 60px;
+            background: #311b92;
+            border: 2px solid #aa00ff;
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(-20px);
+            box-shadow: 0 0 15px #aa00ff;
+            z-index: 4;
+        }
+
+        .rose-petal-right {
+            position: absolute;
+            top: 35px;
+            left: 55px;
+            width: 60px;
+            height: 60px;
+            background: #4a148c;
+            border: 2px solid #aa00ff;
+            border-radius: 0 50% 50% 50%;
+            transform: rotate(20px);
+            box-shadow: 0 0 15px #aa00ff;
+            z-index: 4;
+        }
+
+        .stem {
+            position: absolute;
+            top: 90px;
+            left: 73px;
+            width: 4px;
+            height: 120px;
+            background: #00e676;
+            box-shadow: 0 0 8px #00e676;
+        }
+
+        .leaf-left {
+            position: absolute;
+            top: 130px;
+            left: 45px;
+            width: 30px;
+            height: 15px;
+            background: #00c853;
+            border-radius: 15px 0;
+            transform: rotate(-15deg);
+            box-shadow: 0 0 5px #00e676;
+        }
+
+        .leaf-right {
+            position: absolute;
+            top: 160px;
+            left: 75px;
+            width: 30px;
+            height: 15px;
+            background: #00c853;
+            border-radius: 0 15px;
+            transform: rotate(15deg);
+            box-shadow: 0 0 5px #00e676;
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        /* Ajustes para móviles */
+        @media (max-width: 480px) {
+            .poem-box { padding: 20px; }
+            .poem-text { font-size: 0.95rem; }
+            .dedication { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="music-container">
+        <button class="music-btn" id="playBtn">🎵 Escuchar M.A.I</button>
+        <audio id="bgMusic" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Tu navegador no soporta este audio.
+        </audio>
+    </div>
+
+    <div class="content">
+        
+        <div class="rose-container">
+            <div class="rose-petal-center"></div>
+            <div class="rose-petal-left"></div>
+            <div class="rose-petal-right"></div>
+            <div class="stem"></div>
+            <div class="leaf-left"></div>
+            <div class="leaf-right"></div>
+        </div>
+
+        <div class="poem-box">
+            <p class="poem-text">
+                Hola mi niña, quiero que sepas que te amo mucho y mi corazón te pertenece por completo.
+
+                Te amo desde el fondo de mi corazón y siempre te amaré con mucha más intensidad que cualquier día, sin importar las peleas o discusiones que es lo mismo...
+
+                TE AMO MI NIÑA.
+            </p>
+            <div class="dedication">Para el amor de mi vida: Short</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Nota sobre la música: Por reglas de los navegadores, el usuario debe interactuar con la página para que suene la música.
+        const playBtn = document.getElementById('playBtn');
+        const audio = document.getElementById('bgMusic');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().catch(error => console.log("Error al reproducir:", error));
+                playBtn.innerText = "⏸ Pausar Música";
+            } else {
+                audio.pause();
+                playBtn.innerText = "🎵 Escuchar M.A.I";
+            }
+        });
+    </script>
+</body>
+</html>
