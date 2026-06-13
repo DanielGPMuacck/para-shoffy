@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi reina hermosa ❤</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fbcbc9; /* Fondo rosa pastel */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #4a4a4a;
+        }
+
+        /* Pantalla de Bloqueo (Teclado) */
+        .lock-screen {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 340px;
+            transition: all 0.5s ease;
+        }
+
+        .lock-screen h2 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: #6a6a6a;
+        }
+
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            border: 2px solid #ff8b94;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .dot.active {
+            background-color: #ff8b94;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .key {
+            background: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #ff8b94;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.1s, background 0.2s;
+            width: 65px;
+            height: 65px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .key:active {
+            transform: scale(0.9);
+            background: #ffe3e5;
+        }
+
+        /* Pantalla de la Carta Oculta */
+        .letter-container {
+            display: none; /* Oculta al principio */
+            background: #fff5f6;
+            width: 90%;
+            max-width: 450px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-left: 8px solid #ff8b94;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .date {
+            font-size: 0.9rem;
+            color: #9b9b9b;
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .letter-title {
+            color: #ff8b94;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .letter-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #4a4a4a;
+            white-space: pre-line; /* Mantiene los saltos de línea */
+            margin-bottom: 25px;
+        }
+
+        .signature {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ff8b94;
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        .heart-signature {
+            text-align: center;
+            font-size: 2rem;
+            color: #ff8b94;
+            margin-top: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Animaciones */
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .error-shake {
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lock-screen" id="lockScreen">
+        <h2>🔒 Ingresa la contraseña</h2>
+        <div class="dots-container">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        <div class="keypad">
+            <button class="key" onclick="pressKey(1)">1</button>
+            <button class="key" onclick="pressKey(2)">2</button>
+            <button class="key" onclick="pressKey(3)">3</button>
+            <button class="key" onclick="pressKey(4)">4</button>
+            <button class="key" onclick="pressKey(5)">5</button>
+            <button class="key" onclick="pressKey(6)">6</button>
+            <button class="key" onclick="pressKey(7)">7</button>
+            <button class="key" onclick="pressKey(8)">8</button>
+            <button class="key" onclick="pressKey(9)">9</button>
+            <button class="key" style="visibility: hidden;"></button>
+            <button class="key" onclick="pressKey(0)">0</button>
+            <button class="key" onclick="clearCode()" style="font-size: 0.9rem; background: #ffe3e5; color: #ff5252;">Borrar</button>
+        </div>
+    </div>
+
+    <div class="letter-container" id="letterContainer">
+        <div class="date" id="currentDate"></div>
+        <h3 class="letter-title">Te amo mucho mi reina hermosa,</h3>
+        <p class="letter-text">
+            Eres lo más bonito, lo más hermoso y la más buena de este mundo. 
+
+            Espero que seas o seamos felices por el resto de nuestras vidas, te amo mucho.
+        </p>
+        <div class="signature">Att: Tu Niño</div>
+        <div class="heart-signature">❤</div>
+    </div>
+
+    <script>
+        // CONTRASEÑA CONFIGURADA
+        const CORRECT_CODE = "2110"; 
+        
+        // Pone la fecha actual automáticamente
+        const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('es-ES', opciones);
+
+        let inputCode = "";
+        const dots = document.querySelectorAll('.dot');
+        const lockScreen = document.getElementById('lockScreen');
+        const letterContainer = document.getElementById('letterContainer');
+
+        function pressKey(num) {
+            if (inputCode.length < 4) {
+                inputCode += num;
+                updateDots();
+            }
+            
+            if (inputCode.length === 4) {
+                setTimeout(checkCode, 200);
+            }
+        }
+
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                if (index < inputCode.length) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function clearCode() {
+            inputCode = "";
+            updateDots();
+        }
+
+        function checkCode() {
+            if (inputCode === CORRECT_CODE) {
+                lockScreen.classList.add('hidden');
+                letterContainer.style.display = 'block';
+            } else {
+                lockScreen.classList.add('error-shake');
+                setTimeout(() => {
+                    lockScreen.classList.remove('error-shake');
+                    clearCode();
+                }, 400);
+            }
+        }
+    </script>
+</body>
+</html>
